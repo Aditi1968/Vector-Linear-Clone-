@@ -4,17 +4,13 @@ name: E2E staging
 # rather than a docker-compose stack. Kept out of the blocking CI workflow on
 # purpose: it talks to a live external deployment with real secrets and a
 # cold-starting free tier, so it is neither hermetic nor fast enough to gate a
-# pull request. It runs on demand and once a night instead.
+# pull request. It runs on demand only.
 #
 # Each run provisions its own throwaway workspace (see
 # frontend/e2e/staging/auth.setup.ts), so runs never collide.
 
 on:
   workflow_dispatch:
-  schedule:
-    # 07:00 UTC daily. A nightly signal that staging still serves the whole
-    # product surface, decoupled from any deploy.
-    - cron: "0 7 * * *"
 
 permissions:
   contents: read

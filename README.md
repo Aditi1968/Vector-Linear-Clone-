@@ -227,7 +227,7 @@ The `staging` project runs the button-coverage suite in
 `staging-setup` registers a throwaway user (`vector-e2e-<epoch>@example.com`)
 and creates `vector-e2e-<epoch>` with a `QA` team over the GraphQL API — so
 runs are isolated and never collide; `staging-teardown` archives the run's
-issues afterward. It also runs nightly and on demand through
+issues afterward. It runs on demand through
 `.github/workflows/e2e-staging.yml`, which reads the `E2E_BASE_URL` and
 `E2E_PASSWORD` repository secrets.
 
